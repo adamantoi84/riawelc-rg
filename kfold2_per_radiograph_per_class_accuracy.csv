@@ -1,0 +1,14 @@
+radiograph_id,true_label,total,correct,accuracy
+RRT-102R,lack_of_penetration,357,351,0.9831932773109243
+RRT-102R,no_defect,343,342,0.9970845481049563
+RRT-102R,porosity,203,191,0.9408866995073891
+RRT-23R,lack_of_penetration,432,427,0.9884259259259259
+RRT-23R,no_defect,8,8,1.0
+RRT-40R,lack_of_penetration,145,89,0.6137931034482759
+RRT-40R,no_defect,636,635,0.9984276729559748
+RRT-40R,porosity,203,199,0.9802955665024631
+RRT-97R,lack_of_penetration,115,115,1.0
+RRT-98R,porosity,157,157,1.0
+RRT-99R,lack_of_penetration,1517,1514,0.998022412656559
+RRT-99R,no_defect,152,152,1.0
+RRT-99R,porosity,40,40,1.0
