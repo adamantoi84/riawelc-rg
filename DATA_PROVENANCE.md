@@ -46,6 +46,10 @@ needed for verification or troubleshooting.
 | `yolo11n_cls_nobam.ipynb` | `chrisellexudhartaxu` | An earlier-uploaded candidate for this file (accuracy 0.9246) did not match Table 6 (0.9124) and was discarded. This file (accuracy 0.9120) matches to within 0.0004, a small residual difference not resolved by any explanation as clean as the ConvNeXtV2-T case; left unreconciled in Table 6, treated as normal run-to-run variance |
 | `yolo11n_cls_withbam.ipynb` | `chrisellexudhartaxu` | Accuracy (0.8638) matches Table 6 exactly |
 | `bam5_statistical_tests.py` | — | Standalone analysis script, not run on Kaggle |
+| `jnde_r1_revision/notebooks/domain_classifier_rrt_vs_bam5.ipynb` | `benyxu` | Statistical features of all 21,964 patches and the bam5 domain classifier (Fig. 7). Added in the first revision; its `DATASET_PATH` still uses the older dataset name `riawelcrs-v3` |
+| `jnde_r1_revision/notebooks/t7_pdist_all_radiographs.ipynb` | — | Added in the first revision; searches `/kaggle/input` for the RIAWELC-RG dataset and the trained checkpoints |
+| `jnde_r1_revision/notebooks/t8_near_duplicate_scan.ipynb` | — | Added in the first revision; CPU only, searches `/kaggle/input` for the RIAWELC-RG dataset |
+| `jnde_r1_revision/*.py` | — | Standalone analysis scripts, not run on Kaggle; inputs in `jnde_r1_revision/data/` |
 | `leakage_detection.py` | — | Reference implementation reconstructed from the paper's methodology description (Sections 3.2-3.3); not yet run against the original data. See provenance note in the script's own docstring before treating it as final. |
 
 ## How this was determined
@@ -89,7 +93,9 @@ This project uses **two separate Zenodo DOIs**:
 
 Raw RIAWELC-RG image data is hosted on Zenodo (DOI to be added upon
 publication), not in this GitHub repository. This repository contains
-code only: dataset construction, training, and analysis scripts.
+code: dataset construction, training, and analysis scripts, plus the small
+derived tables (no images) that the revision scripts read, in
+`jnde_r1_revision/data/`.
 
 Every training/analysis notebook in this repository has a hardcoded
 `DATASET_PATH` pointing to `/kaggle/input/datasets/<account>/riawelc-rg...`,

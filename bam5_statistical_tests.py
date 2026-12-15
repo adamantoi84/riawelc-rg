@@ -2,8 +2,14 @@
 Statistical Tests for the bam5 Domain-Shift Analysis
 ======================================================
 
-Paper: "Revisiting RIAWELC: A Radiograph-Level Reassessment of Data
-Leakage and Domain Shift in Weld Defect Classification"
+Paper: "Revisiting RIAWELC: Radiograph-Level Auditing Reveals Data Leakage
+and Class-Selective Domain Shift in Weld Defect Classification"
+
+Revision note (JNDE round 1, December 2026): every test in Part 2 is now
+one-sided, matching H1 in Eq. (5) (mu_gap > 0); the Wilcoxon statistic is
+reported as W+ (sum of positive ranks); Part 2b adds the same tests on the
+macro-F1 and weighted-F1 gaps (Supplementary Table S1). The ConvNeXtV2-T gap is
+0.0386 (0.9663 - 0.9277), as in Table 6.
 
 This script reproduces every number reported in the three statistical
 additions made to the paper on 15 July 2026:
@@ -14,7 +20,7 @@ additions made to the paper on 15 July 2026:
 
   2. Section 4.5 (Generalization Testing): paired significance tests
      on the nobam-vs-withbam accuracy gap across 13 independently
-     trained architectures (one-sample t-test, Wilcoxon signed-rank,
+     trained architectures (paired t-test, Wilcoxon signed-rank,
      and a distribution-free sign test).
 
   3. Section 4.5 (Generalization Testing, cross-validation paragraph):
@@ -154,7 +160,7 @@ def clopper_pearson_summary():
 # Gap = nobam_accuracy - withbam_accuracy
 GAPS = {
     # --- Table 6 (Section 4.1) ---
-    "ConvNeXtV2-T":       0.0400,
+    "ConvNeXtV2-T":       0.0386,   # corrected 15 Jul 2026 (true notebook value 0.9663-0.9277)
     "ConvNeXtV2-Femto":   0.0242,
     "YOLO11-n-cls":       0.0486,
     "MobileViT-S":        0.0436,
@@ -191,22 +197,51 @@ def paired_significance_tests():
     ci_lo, ci_hi = stats.t.interval(0.95, n - 1, loc=vals.mean(), scale=se)
     print(f"95% CI for mean gap: [{ci_lo:.4f}, {ci_hi:.4f}]")
 
-    t_stat, p_t = stats.ttest_1samp(vals, popmean=0)
-    print(f"\nOne-sample t-test:      t({n - 1}) = {t_stat:.2f},  "
+    # H1 in the paper (Eq. 5) is one-sided (mu_gap > 0), so every test below is one-sided.
+    t_stat, p_t = stats.ttest_1samp(vals, popmean=0, alternative="greater")
+    print(f"\nPaired t-test (one-sample t-test on the gaps, one-sided):  t({n - 1}) = {t_stat:.2f},  "
           f"p = {p_t:.2e}")
 
-    w_stat, p_w = stats.wilcoxon(vals)
-    print(f"Wilcoxon signed-rank:   W = {w_stat:.2f},        "
+    w_stat, p_w = stats.wilcoxon(vals, alternative="greater")   # statistic = W+ (sum of positive ranks)
+    print(f"Wilcoxon signed-rank (one-sided):   W+ = {w_stat:.2f},        "
           f"p = {p_w:.2e}")
 
     n_pos = int((vals > 0).sum())
     sign_result = stats.binomtest(n_pos, n, 0.5, alternative="greater")
-    print(f"Sign test ({n_pos}/{n} positive):        "
+    print(f"Sign test (one-sided, {n_pos}/{n} positive):        "
           f"p = {sign_result.pvalue:.2e}")
 
     return dict(n=n, mean_gap=vals.mean(), ci=(ci_lo, ci_hi),
                 t_stat=t_stat, p_t=p_t, w_stat=w_stat, p_w=p_w,
                 n_pos=n_pos, p_sign=sign_result.pvalue)
+
+
+# ---------------------------------------------------------------------
+# Part 2b: same paired tests on macro-F1 and weighted-F1 gaps (JNDE R1, R2-3)
+# F1 values computed from the confusion matrices printed in each notebook
+# of the riawelc-rg repository (see f1_from_cm.py / table_f1_13arch.csv).
+# ---------------------------------------------------------------------
+F1_GAPS = {
+    "macro_F1": [0.0383, 0.0204, 0.0477, 0.0408, 0.0411, 0.0750, 0.0720, 0.0248,
+                 0.0263, 0.0183, 0.0367, 0.0526, 0.0120],
+    "weighted_F1": [0.0391, 0.0255, 0.0516, 0.0478, 0.0505, 0.0778, 0.0793, 0.0376,
+                    0.0312, 0.0297, 0.0414, 0.0552, 0.0217],
+}
+
+
+def f1_gap_tests():
+    print()
+    print("=" * 72)
+    print("PART 2b — One-sided paired tests on F1 gaps (n=13 architectures)")
+    print("=" * 72)
+    for name, g in F1_GAPS.items():
+        g = np.array(g); n = len(g)
+        t, pt = stats.ttest_1samp(g, 0, alternative="greater")
+        w, pw = stats.wilcoxon(g, alternative="greater")
+        ps = stats.binomtest(int((g > 0).sum()), n, 0.5, alternative="greater").pvalue
+        lo, hi = stats.t.interval(0.95, n - 1, loc=g.mean(), scale=g.std(ddof=1) / np.sqrt(n))
+        print(f"{name:12s} mean {g.mean():.4f} [{lo:.4f}, {hi:.4f}], positive {int((g>0).sum())}/{n}; "
+              f"t({n-1}) = {t:.2f}, p = {pt:.2e}; W+ = {w:.0f}, p = {pw:.2e}; sign p = {ps:.2e}")
 
 
 # ---------------------------------------------------------------------
@@ -354,4 +389,5 @@ def crossval_class_selectivity_test():
 if __name__ == "__main__":
     clopper_pearson_summary()
     paired_significance_tests()
+    f1_gap_tests()
     crossval_class_selectivity_test()

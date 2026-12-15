@@ -1,0 +1,13 @@
+hash,max_hamming,pairs_total,same_radiograph,cross_radiograph_same_split,cross_split,cross_split_excl_low_texture,cross_split_pixel_confirmed,cross_split_and_cross_label,patches_in_cross_split_pairs
+phash,0,858,857,1,0,0,0,0,0
+phash,2,2428,2408,11,9,9,0,0,17
+phash,4,4002,3915,54,33,33,0,0,52
+phash,6,5498,5104,211,183,183,0,4,225
+phash,8,7213,5941,703,569,569,0,28,581
+phash,10,10694,6815,2107,1772,1772,0,169,1345
+dhash,0,1051,872,4,175,175,0,167,40
+dhash,2,3848,2496,343,1009,1009,0,800,90
+dhash,4,9103,4622,1273,3208,3208,0,1963,178
+dhash,6,18489,6764,3553,8172,8172,0,4717,420
+dhash,8,37038,9409,9352,18277,18277,0,10716,845
+dhash,10,74903,13260,22767,38876,38872,0,22950,1914
