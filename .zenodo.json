@@ -1,0 +1,13 @@
+{
+  "title": "riawelc-rg: analysis code for \"Revisiting RIAWELC: Radiograph-Level Auditing Reveals Data Leakage and Class-Selective Domain Shift in Weld Defect Classification\"",
+  "upload_type": "software",
+  "description": "Dataset construction, training notebooks and analysis scripts accompanying the paper \"Revisiting RIAWELC: Radiograph-Level Auditing Reveals Data Leakage and Class-Selective Domain Shift in Weld Defect Classification\" (Journal of Nondestructive Evaluation). See README.md and DATA_PROVENANCE.md in the archive.",
+  "creators": [
+    {"name": "Beny", "affiliation": "Satya Wacana Christian University; Dinamika Bangsa University"},
+    {"name": "Hendry", "affiliation": "Satya Wacana Christian University"},
+    {"name": "Timotius, Ivanna K.", "affiliation": "Satya Wacana Christian University"},
+    {"name": "Kristianto, Budhi", "affiliation": "Satya Wacana Christian University"}
+  ],
+  "license": "MIT",
+  "keywords": ["radiographic weld inspection", "data leakage", "radiograph-level split", "domain shift", "RIAWELC", "deep learning"]
+}
